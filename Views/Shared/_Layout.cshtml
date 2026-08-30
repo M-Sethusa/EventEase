@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Event Ease Bookings</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/eventease.css" asp-append-version="true" />
+</head>
+<body style="background-color: #f4f6f9;">
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar"
+             style="background-color: #1f2937; padding: 0.8rem 0;">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index"
+                       style="color: #ffffff; font-size: 1.2rem;">
+                    🎉 EventEase
+                </a>
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index"
+                                   style="color: rgba(255,255,255,0.75); font-size:0.85rem;">
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Venues" asp-action="Index"
+                                   style="color: rgba(255,255,255,0.75); font-size:0.85rem;">
+                                Venues
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Events" asp-action="Index"
+                                   style="color: rgba(255,255,255,0.75); font-size:0.85rem;">
+                                Events
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Bookings" asp-action="Index"
+                                   style="color: rgba(255,255,255,0.75); font-size:0.85rem;">
+                                Bookings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy"
+                                   style="color: rgba(255,255,255,0.75); font-size:0.85rem;">
+                                About us
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section text-center text-white d-flex align-items-center"
+             style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        min-height: 320px;
+        padding: 4.5rem 0;
+        position: relative;
+        overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 1;">
+            <h1 class="fw-bold"
+                style="font-size: 2.5rem;
+                letter-spacing: -0.02em;
+                color: #ffffff;
+                margin-bottom: 0.75rem;">
+                Book Venues. Host Events. Breathe Easy.
+            </h1>
+            <p style="color: rgba(255,255,255,0.6);
+                font-size: 0.9rem;
+                margin-bottom: 0;">
+                See availability. Send reminders. Manage clients.
+            </p>
+            <a asp-controller="Events" asp-action="Index"
+                   class="btn btn-lg mt-4 px-5"
+                   style="background: #f97316;
+                color: #ffffff;
+                border: none;
+                font-weight: 600;
+                border-radius: 6px;
+                font-size: 0.9rem;">
+                Explore Events
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4"
+            style="background: #1f2937;
+        color: rgba(255,255,255,0.5);
+        font-size: 0.82rem;">
+        <div class="container">
+            <p class="mb-1" style="color: rgba(255,255,255,0.5);">
+                &copy; 2026 EventEaseBookings
+            </p>
+            <small>
+                <a asp-controller="Home" asp-action="Privacy"
+                       style="color: rgba(255,255,255,0.6);
+                    text-decoration: underline;">
+                    About us
+                </a>
+            </small>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

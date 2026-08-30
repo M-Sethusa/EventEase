@@ -1,0 +1,73 @@
+﻿@model P1_EventEase.Models.Booking
+@{
+    ViewData["Title"] = "Delete Booking";
+}
+<!--(Troelsen and Japikse, 2022)-->
+<div class="page-wrapper">
+    <div class="container">
+
+        <h1 class="section-title">Delete Booking</h1>
+        <div class="section-title-bar"></div>
+
+        <div class="row">
+            <div class="col-md-5">
+
+                <div class="delete-warning-box">
+                    <span class="warn-icon">⚠️</span>
+                    <div class="warn-text">
+                        <strong>Are you sure?</strong>
+                        This booking will be permanently deleted and cannot be recovered.
+                    </div>
+                </div>
+
+                <div class="ee-card">
+                    <div class="ee-card-section-title">Booking #@Model.BookingID</div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Booking ID</span>
+                        <span class="detail-value">@Html.DisplayFor(m => m.BookingID)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Booking Date</span>
+                        <span class="detail-value">
+                            @Model.BookingDate.ToString("MMM dd, yyyy")
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Venue</span>
+                        <span class="detail-value">
+                            @Html.DisplayFor(m => m.Venue.VenueName)
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Event</span>
+                        <span class="detail-value">
+                            @Html.DisplayFor(m => m.Event.EventName)
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value">
+                            <span class="badge @(Model.Status == "Confirmed" ? "bg-success" :
+                                                                                                                    Model.Status == "Cancelled" ? "bg-danger" :
+                                                                                                                    "bg-warning text-dark")">
+                                @(Model.Status ?? "Pending")
+                            </span>
+                        </span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <form asp-action="Delete" style="margin:0;">
+                            <input type="hidden" asp-for="BookingID" />
+                            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                        </form>
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!--Troelsen, A. and Japikse, P., 2022. Pro C# 10 with .NET 6: Foundational principles and practices in programming. 11th ed. New York: Apress.-->

@@ -1,0 +1,93 @@
+﻿@model IEnumerable<P1_EventEase.Models.Venue>
+@{
+    ViewData["Title"] = "Venues";
+}
+<!-- (Troelsen and Japikse, 2022) -->
+<div class="page-wrapper">
+    <div class="container">
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="page-title-row">
+            <div>
+                <h1 class="section-title">Venues</h1>
+                <div class="section-title-bar"></div>
+            </div>
+            <a asp-action="Create" class="btn btn-success mb-3">+ Add Venue</a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="ee-tile-grid">
+                @foreach (var item in Model)
+                {
+                    <div class="ee-tile">
+
+                        <!-- Image -->
+                        <div class="ee-tile-img">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="@item.VenueName" />
+                            }
+                            else
+                            {
+                                <div class="ee-tile-img-empty">🏛️</div>
+                            }
+                        </div>
+
+                        <!-- Body -->
+                        <div class="ee-tile-body">
+                            <h5 class="ee-tile-title">@item.VenueName</h5>
+                            <div class="ee-tile-meta">
+                                <div class="ee-tile-meta-row">
+                                    <span class="ee-tile-meta-icon">📍</span>
+                                    <span class="ee-tile-subtitle">
+                                        @item.VenueLocation
+                                    </span>
+                                </div>
+                                <div class="ee-tile-meta-row">
+                                    <span class="ee-tile-meta-icon">👥</span>
+                                    <span class="ee-capacity-chip">
+                                        @item.Capacity guests
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="ee-tile-footer">
+                            <a asp-action="Edit" asp-route-id="@item.VenueID"
+                               class="btn btn-tile-edit">Edit</a>
+                            <a asp-action="Details" asp-route-id="@item.VenueID"
+                               class="btn btn-tile-details">Details</a>
+                            <a asp-action="Delete" asp-route-id="@item.VenueID"
+                               class="btn btn-tile-delete">Delete</a>
+                        </div>
+
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                No venues found. <a asp-action="Create">Add the first one.</a>
+            </div>
+        }
+
+    </div>
+</div>
+<!--Troelsen, A. and Japikse, P., 2022. Pro C# 10 with .NET 6: Foundational principles and practices in programming. 11th ed. New York: Apress.-->

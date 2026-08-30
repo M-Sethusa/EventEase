@@ -1,0 +1,74 @@
+﻿@model P1_EventEase.Models.Venue
+@{
+    ViewData["Title"] = "Edit Venue";
+}
+<!-- (Troelsen and Japikse, 2022) -->
+<div class="page-wrapper">
+    <div class="container">
+
+        <h1 class="section-title">Edit Venue</h1>
+        <div class="section-title-bar"></div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="ee-card">
+                    <div class="ee-card-section-title">Venue Details</div>
+                    <form asp-action="Edit" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+                        <input type="hidden" asp-for="VenueID" />
+                        <input type="hidden" asp-for="ImageUrl" />
+
+                        <div class="mb-3">
+                            <label asp-for="VenueName" class="form-label"></label>
+                            <input asp-for="VenueName" class="form-control" />
+                            <span asp-validation-for="VenueName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="VenueLocation" class="form-label"></label>
+                            <input asp-for="VenueLocation" class="form-control" />
+                            <span asp-validation-for="VenueLocation" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Capacity" class="form-label"></label>
+                            <input asp-for="Capacity" class="form-control" />
+                            <span asp-validation-for="Capacity" class="text-danger small"></span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="mb-3">
+                                <div class="form-label">Current Image</div>
+                                <img src="@Model.ImageUrl" class="thumb-md" />
+                            </div>
+                        }
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                @(string.IsNullOrEmpty(Model.ImageUrl)
+                                    ? "Venue Image"
+                                    : "Replace Image (optional)")
+                            </label>
+                            <input type="file" name="ImageFile" class="form-control"
+                                   accept="image/*" />
+                            <div class="form-text">Leave empty to keep the current image</div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <input type="submit" value="Save Changes" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+<!--Troelsen, A. and Japikse, P., 2022. Pro C# 10 with .NET 6: Foundational principles and practices in programming. 11th ed. New York: Apress.-->

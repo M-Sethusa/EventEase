@@ -1,0 +1,73 @@
+﻿@model P1_EventEase.Models.Booking
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+<!--(Troelsen and Japikse, 2022)-->
+<div class="page-wrapper">
+    <div class="container">
+
+        <h1 class="section-title">Edit Booking</h1>
+        <div class="section-title-bar"></div>
+
+        <div class="row">
+            <div class="col-md-5">
+                <div class="ee-card">
+                    <div class="ee-card-section-title">Booking #@Model.BookingID</div>
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger mb-3"></div>
+                        <input type="hidden" asp-for="BookingID" />
+
+                        <div class="mb-3">
+                            <label asp-for="BookingDate" class="form-label"></label>
+                            <input asp-for="BookingDate" type="datetime-local"
+                                   class="form-control" />
+                            <span asp-validation-for="BookingDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="VenueID" class="form-label">Venue</label>
+                            <select asp-for="VenueID" class="form-select"
+                                    asp-items="@(ViewData["VenueID"] as SelectList)">
+                                <option value="">-- Select Venue --</option>
+                            </select>
+                            <span asp-validation-for="VenueID" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EventID" class="form-label">Event</label>
+                            <select asp-for="EventID" class="form-select"
+                                    asp-items="@(ViewData["EventID"] as SelectList)">
+                                <option value="">-- Select Event --</option>
+                            </select>
+                            <span asp-validation-for="EventID" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="">-- Select Status --</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <input type="submit" value="Save Changes" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+<!--Troelsen, A. and Japikse, P., 2022. Pro C# 10 with .NET 6: Foundational principles and practices in programming. 11th ed. New York: Apress.-->
